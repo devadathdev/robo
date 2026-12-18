@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg-kids" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2E36"/>
+      <stop offset="100%" stop-color="#135D66"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" rx="28" fill="url(#bg-kids)"/>
+  <circle cx="320" cy="215" r="145" fill="#6EE7B7" fill-opacity="0.1"/>
+  <ellipse cx="320" cy="362" rx="92" ry="16" fill="#051B20"/>
+  <!-- Friendly round body -->
+  <rect x="242" y="246" width="156" height="112" rx="48" fill="#F0FDF9"/>
+  <circle cx="320" cy="302" r="24" fill="#2EC4B6" fill-opacity="0.2" stroke="#2EC4B6" stroke-width="3"/>
+  <path d="M312 302L318 308L330 295" stroke="#0F4C5C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Side ears -->
+  <circle cx="188" cy="166" r="22" fill="#2EC4B6"/>
+  <circle cx="452" cy="166" r="22" fill="#2EC4B6"/>
+  <!-- Head -->
+  <rect x="196" y="102" width="248" height="136" rx="56" fill="#FFFFFF"/>
+  <rect x="220" y="124" width="200" height="92" rx="34" fill="#08242B"/>
+  <!-- Playful eyes -->
+  <path d="M256 164C262 150 282 150 288 164" stroke="#6EE7B7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M352 164C358 150 378 150 384 164" stroke="#6EE7B7" stroke-width="7" stroke-linecap="round"/>
+  <path d="M292 188C306 200 334 200 348 188" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+  <!-- Concept Badge -->
+  <rect x="24" y="24" width="144" height="30" rx="15" fill="#08242B" stroke="#6EE7B7" stroke-opacity="0.5"/>
+  <text x="96" y="44" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">CONCEPT RENDER — KIDS</text>
+</svg>

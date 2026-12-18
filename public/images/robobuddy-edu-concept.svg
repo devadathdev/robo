@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg-edu" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08242B"/>
+      <stop offset="100%" stop-color="#0F5156"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" rx="28" fill="url(#bg-edu)"/>
+  <circle cx="320" cy="215" r="152" stroke="#06B6D4" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="10 8"/>
+  <ellipse cx="320" cy="364" rx="108" ry="16" fill="#04151A"/>
+  <!-- Modular STEM base -->
+  <rect x="224" y="244" width="192" height="114" rx="26" fill="#F1F5F9"/>
+  <rect x="246" y="264" width="148" height="72" rx="14" fill="#0B2E36"/>
+  <circle cx="276" cy="300" r="12" fill="#2EC4B6"/>
+  <circle cx="320" cy="300" r="12" fill="#22D3EE"/>
+  <circle cx="364" cy="300" r="12" fill="#6EE7B7"/>
+  <!-- Neck -->
+  <rect x="296" y="220" width="48" height="24" rx="6" fill="#0F4C5C"/>
+  <!-- Head -->
+  <rect x="200" y="96" width="240" height="126" rx="34" fill="#FFFFFF"/>
+  <rect x="218" y="114" width="204" height="90" rx="22" fill="#08242B"/>
+  <circle cx="276" cy="154" r="14" fill="#22D3EE"/>
+  <circle cx="364" cy="154" r="14" fill="#22D3EE"/>
+  <path d="M292 180H348" stroke="#6EE7B7" stroke-width="5" stroke-linecap="round"/>
+  <!-- Sensor nodes -->
+  <rect x="176" y="142" width="24" height="36" rx="8" fill="#2EC4B6"/>
+  <rect x="440" y="142" width="24" height="36" rx="8" fill="#2EC4B6"/>
+  <!-- Concept Badge -->
+  <rect x="24" y="24" width="144" height="30" rx="15" fill="#08242B" stroke="#2EC4B6" stroke-opacity="0.5"/>
+  <text x="96" y="44" text-anchor="middle" fill="#A7F3D0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">CONCEPT RENDER — EDU</text>
+</svg>

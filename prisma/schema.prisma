@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  name             String
+  slug             String           @unique
+  shortDescription String
+  description      String
+  category         String
+  status           ProductStatus    @default(CONCEPT)
+  imageUrl         String?
+  gallery          Json?
+  features         ProductFeature[]
+  specifications   Json?
+  intendedUsers    Json?
+  useCases         Json?
+  isPublished      Boolean          @default(false)
+  displayOrder     Int              @default(0)
+
+  enquiries        Enquiry[]
+
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model ProductFeature {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  isProposed  Boolean @default(true)
+  productId   String
+  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+enum ProductStatus {
+  CONCEPT
+  IN_DEVELOPMENT
+  PROTOTYPE
+  AVAILABLE
+}
+
+model Enquiry {
+  id            String            @id @default(cuid())
+  referenceCode String            @unique
+  name          String
+  email         String
+  phone         String?
+  category      EnquiryCategory
+  message       String
+
+  productId     String?
+  product       Product?          @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  status        EnquiryStatus     @default(NEW)
+  consent       Boolean           @default(false)
+
+  activities    EnquiryActivity[]
+  notifications EmailOutbox[]
+
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([productId])
+}
+
+enum EnquiryCategory {
+  GENERAL
+  PRODUCT
+  BUSINESS
+  EDUCATION
+  PARTNERSHIP
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
+}
+
+model EnquiryActivity {
+  id         String   @id @default(cuid())
+  enquiryId  String
+  enquiry    Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+
+  action     String
+  note       String?
+  actorEmail String?
+  createdAt  DateTime @default(now())
+
+  @@index([enquiryId, createdAt])
+}
+
+model EmailOutbox {
+  id        String      @id @default(cuid())
+  enquiryId String
+  enquiry   Enquiry     @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+
+  recipient String
+  type      EmailType
+  subject   String
+  payload   Json
+  status    EmailStatus @default(PENDING)
+  attempts  Int         @default(0)
+  lastError String?
+  sentAt    DateTime?
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([enquiryId])
+}
+
+enum EmailType {
+  CUSTOMER_CONFIRMATION
+  COMPANY_NOTIFICATION
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         AdminRole
+  isActive     Boolean   @default(true)
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  EDITOR
+  SUPPORT
+}
+
+model FAQ {
+  id           String   @id @default(cuid())
+  question     String
+  answer       String
+  category     String
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  title     String?
+  content   Json
+  updatedAt DateTime @updatedAt
+}

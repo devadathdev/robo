@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <linearGradient id="bg-work" x1="0" y1="0" x2="640" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071B21"/>
+      <stop offset="100%" stop-color="#0F3A47"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" rx="28" fill="url(#bg-work)"/>
+  <rect x="140" y="70" width="360" height="300" rx="32" stroke="#22D3EE" stroke-opacity="0.14"/>
+  <ellipse cx="320" cy="364" rx="102" ry="16" fill="#030D11"/>
+  <!-- Sleek chassis -->
+  <path d="M236 250C236 236 247 226 260 226H380C393 226 404 236 404 250L392 346C391 354 384 360 376 360H264C256 360 249 354 248 346L236 250Z" fill="#E2ECEF"/>
+  <rect x="274" y="256" width="92" height="10" rx="5" fill="#0F4C5C"/>
+  <rect x="292" y="286" width="56" height="42" rx="10" fill="#08242B"/>
+  <line x1="304" y1="302" x2="336" y2="302" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+  <line x1="304" y1="314" x2="328" y2="314" stroke="#2EC4B6" stroke-width="3" stroke-linecap="round"/>
+  <!-- Head -->
+  <rect x="206" y="96" width="228" height="122" rx="28" fill="#F8FAFC"/>
+  <rect x="222" y="112" width="196" height="90" rx="20" fill="#08242B"/>
+  <rect x="254" y="148" width="36" height="12" rx="6" fill="#22D3EE"/>
+  <rect x="350" y="148" width="36" height="12" rx="6" fill="#22D3EE"/>
+  <line x1="296" y1="180" x2="344" y2="180" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Concept Badge -->
+  <rect x="24" y="24" width="152" height="30" rx="15" fill="#08242B" stroke="#22D3EE" stroke-opacity="0.5"/>
+  <text x="100" y="44" text-anchor="middle" fill="#22D3EE" font-family="system-ui, sans-serif" font-size="12" font-weight="600">CONCEPT RENDER — WORK</text>
+</svg>
